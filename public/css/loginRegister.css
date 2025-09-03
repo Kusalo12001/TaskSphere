@@ -1,0 +1,170 @@
+ <style>
+      /* ==== Reset & Base ==== */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+      }
+
+      /* ==== Card Styling (Glassmorphism) ==== */
+      .card {
+        width: 100%;
+        max-width: 400px;
+        padding: 2.5em;
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(10px);
+        border-radius: 16px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+        color: #fff;
+        animation: fadeIn 0.8s ease-in-out;
+      }
+
+      .card h2 {
+        text-align: center;
+        margin-bottom: 1.5em;
+        font-size: 1.8em;
+        font-weight: 600;
+        color: #fff;
+      }
+
+      /* ==== Input Fields ==== */
+      .input-group {
+        display: flex;
+        align-items: center;
+        background: rgba(255, 255, 255, 0.15);
+        border-radius: 10px;
+        padding: 0.75em 1em;
+        margin-bottom: 1.2em;
+        transition: all 0.3s ease;
+      }
+
+      .input-group:focus-within {
+        background: rgba(255, 255, 255, 0.25);
+        box-shadow: 0 0 0 2px #fff3;
+      }
+
+      .input-group i {
+        margin-right: 10px;
+        color: #eee;
+        font-size: 1.1em;
+        
+      }
+
+      .input-group input {
+        flex: 1;
+        border: none;
+        outline: none;
+        background: transparent;
+        color: #fff;
+        font-size: 1em;
+        border-radius: 5px;
+      }
+
+      .input-group input::placeholder {
+        color: #ddd;
+      }
+
+      .show-password {
+        cursor: pointer;
+        margin-left: 8px;
+        color: #ccc;
+        transition: color 0.3s ease;
+      }
+
+      .show-password:hover {
+        color: #fff;
+      }
+
+      /* ==== Remember & Forgot ==== */
+      .remember-forgot {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1.5em;
+        font-size: 0.9em;
+      }
+
+      .remember-forgot label {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .remember-forgot a {
+        color: #fff;
+        text-decoration: none;
+        transition: 0.3s;
+      }
+
+      .remember-forgot a:hover {
+        text-decoration: underline;
+      }
+
+      /* ==== Button ==== */
+      button[type="submit"] {
+        width: 100%;
+        padding: 0.8em;
+        font-size: 1em;
+        font-weight: 600;
+        border: none;
+        border-radius: 10px;
+        background: linear-gradient(135deg, #43cea2, #185a9d);
+        color: #fff;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      button[type="submit"]:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+      }
+
+      /* ==== Extra Links ==== */
+      .card p {
+        text-align: center;
+        margin-top: 1.2em;
+        font-size: 0.95em;
+      }
+
+      .card p a {
+        color: #43cea2;
+        text-decoration: none;
+        font-weight: 600;
+      }
+
+      .card p a:hover {
+        text-decoration: underline;
+      }
+
+      /* ==== Error Message ==== */
+      .error-message {
+        background: rgba(255, 77, 77, 0.15);
+        color: #ffcccc;
+        padding: 0.6em;
+        border-radius: 6px;
+        margin-bottom: 1em;
+        display: none;
+        font-size: 0.9em;
+      }
+
+      /* ==== Animation ==== */
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(-20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    </style>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TaskSphere • Dashboard</title>
+    <link rel="stylesheet" href="/css/style.css" />
+
+    <link rel="stylesheet" href="/css/dashboard.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+    />
+  </head>
+  <body>
+    <main class="container">
+      <header class="topbar card">
+        <div>TaskSphere — <span id="userName"></span></div>
+        <nav style="display: flex; align-items: center; gap: 1em">
+          <!-- Theme toggle -->
+          <input type="checkbox" class="checkbox" id="checkbox" />
+          <label for="checkbox" class="checkbox-label">
+            <i class="fas fa-sun"></i>
+            <i class="fas fa-moon"></i>
+            <span class="ball"></span>
+          </label>
+          <!-- Logout button -->
+          <button id="logoutBtn">
+            <i class="fa fa-sign-out-alt"></i> Logout
+          </button>
+        </nav>
+      </header>
+      <!-- Task summary -->
+      <div class="summary-bar">
+        <div class="count pending">
+          <i class="fa fa-hourglass-half"></i> Pending:
+          <span id="pendingCount">0</span>
+        </div>
+        <div class="count completed">
+          <i class="fa fa-check-circle"></i> Completed:
+          <span id="completedCount">0</span>
+        </div>
+      </div>
+      <!-- Task form -->
+      <main class="container">
+        <section class="card" style="flex: 1.2">
+          <h3 id="formTitle">Add Task</h3>
+          <form id="taskForm" autocomplete="off">
+            <input type="hidden" name="id" />
+            <label>Title <input name="title" required /></label>
+            <label>Description <textarea name="description"></textarea></label>
+            <label>Due Date <input type="date" name="dueDate" /></label>
+            <label
+              >Priority
+              <select name="priority">
+                <option>Low</option>
+                <option selected>Medium</option>
+                <option>High</option>
+              </select>
+            </label>
+            <label
+              >Status
+              <select name="status">
+                <option selected>Pending</option>
+                <option>Completed</option>
+              </select>
+            </label>
+
+            <button type="submit"><i class="fa fa-save"></i> Save</button>
+            <button type="button" id="cancelEdit" class="secondary" hidden>
+              Cancel
+            </button>
+          </form>
+        </section>
+        <!-- Task filters -->
+        <section class="card" style="flex: 0.8">
+          <h3>Filters</h3>
+          <div class="controls">
+            <!-- 🔍 Search -->
+            <input id="searchInput" placeholder="Search title..." />
+
+            <!--Status filter -->
+            <select id="statusFilter">
+              <option value="">All statuses</option>
+              <option value="Pending">Pending</option>
+              <option value="Completed">Completed</option>
+            </select>
+
+            <!-- Priority filter -->
+            <select id="priorityFilter">
+              <option value="">All priorities</option>
+              <option value="Low">Low</option>
+              <option value="Medium">Medium</option>
+              <option value="High">High</option>
+            </select>
+
+            <!-- Buttons -->
+            <div class="filter-buttons">
+              <button id="applyFilters">
+                <i class="fa fa-filter"></i> Apply
+              </button>
+              <button id="clearFilters" class="secondary">
+                <i class="fa fa-times"></i> Clear
+              </button>
+            </div>
+          </div>
+        </section>
+        <!-- Task list -->
+        <section class="card" style="flex-basis: 100%">
+          <h3>Your Tasks</h3>
+          <ul id="taskList" class="tasks"></ul>
+          <!-- Task pagination -->
+          <div class="pagination">
+            <button id="prevPage">
+              <i class="fa fa-chevron-left"></i> Prev
+            </button>
+            <button id="nextPage">
+              Next <i class="fa fa-chevron-right"></i>
+            </button>
+          </div>
+        </section>
+      </main>
+      <div id="toastContainer"></div>
+      <script type="module" src="/js/tasks.js"></script>
+      <script>
+        const checkbox = document.getElementById("checkbox");
+        checkbox.addEventListener("change", () => {
+          document.body.classList.toggle("dark");
+        });
+      </script>
+    </main>
+  </body>
+</html>

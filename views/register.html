@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TaskSphere • Register</title>
+    <link rel="stylesheet" href="/css/loginRegister.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+    />
+    <style>
+      .input-group {
+        display: flex;
+        align-items: center;
+        margin-bottom: 1em;
+      }
+      .input-group i {
+        margin-right: 8px;
+        color: #888;
+      }
+      .show-password {
+        cursor: pointer;
+        margin-left: 8px;
+      }
+      .error-message {
+        color: #d32f2f;
+        margin-bottom: 1em;
+        display: none;
+      }
+      .card {
+        max-width: 400px;
+        margin: 2em auto;
+        padding: 2em;
+        box-shadow: 0 2px 8px #0001;
+        border-radius: 8px;
+      }
+      button[type="submit"] {
+        width: 100%;
+      }
+      button[type="submit"]:hover {
+        background-color: #0056b3;
+        color: aliceblue;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="container">
+      <div class="card">
+        <h2>Create account</h2>
+        <div id="errorMsg" class="error-message"></div>
+        <form id="registerForm" autocomplete="on">
+          <div class="input-group">
+            <i class="fa fa-user"></i>
+            <input
+              name="name"
+              type="text"
+              placeholder="Name"
+              required
+              autocomplete="name"
+            />
+          </div>
+          <div class="input-group">
+            <i class="fa fa-envelope"></i>
+            <input
+              name="email"
+              type="email"
+              placeholder="Email"
+              required
+              autocomplete="email"
+            />
+          </div>
+          <div class="input-group">
+            <i class="fa fa-lock"></i>
+            <input
+              name="password"
+              id="registerPasswordInput"
+              type="password"
+              placeholder="Password"
+              minlength="6"
+              required
+              autocomplete="new-password"
+            />
+            <i
+              class="fa fa-eye-slash show-password"
+              id="registerTogglePassword"
+              title="Show/Hide Password"
+              style="margin-left: 4px; cursor: pointer"
+            ></i>
+          </div>
+          <button type="submit">Register</button>
+        </form>
+        <p>Already have an account? <a href="/login">Login</a></p>
+      </div>
+    </main>
+    <script type="module" src="/js/auth.js"></script>
+  </body>
+</html>
